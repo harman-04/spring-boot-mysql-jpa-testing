@@ -1,0 +1,37 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+    # This tells Spring Boot to load environment variables from a .env file.
+    # "optional" means the app will still run even if the file is missing.
+    # Useful for keeping sensitive values (like DB credentials) outside the code.
+
+  application:
+    name: unit-testing-with-mysql
+    # Sets the application name (used in logs, monitoring, etc.).
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Configures the database connection.
+    # Values are injected from environment variables (.env file).
+    # Example: DATABASE_URL=jdbc:mysql://localhost:3306/testdb
+    # The driver-class-name specifies the MySQL JDBC driver.
+
+  jpa:
+    show-sql: true
+    # Logs SQL queries executed by Hibernate (helpful for debugging).
+
+    hibernate:
+      ddl-auto: update
+      # Controls schema generation:
+      # - update → Automatically updates DB schema to match entity classes.
+      # - create → Creates schema at startup (drops existing tables).
+      # - validate → Validates schema without modifying it.
+      # - none → Does nothing.
+
+    properties:
+      hibernate:
+        format_sql: true
+        # Formats SQL queries in logs for better readability.
